@@ -2,7 +2,6 @@ import torch
 import wandb
 import argparse
 import pytorch_lightning as pl
-from pathlib import Path
 
 from argparse import ArgumentParser
 from pytorch_lightning.loggers import WandbLogger

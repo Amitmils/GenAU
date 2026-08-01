@@ -13,36 +13,6 @@ def spherical_to_cartesian(r, theta, phi):
     z = r * np.cos(theta)
     return x, y, z
 
-def mean_conf_int(data, confidence=0.95):
-    a = 1.0 * np.array(data)
-    n = len(a)
-    m, se = np.mean(a), scipy.stats.sem(a)
-    h = se * scipy.stats.t.ppf((1 + confidence) / 2., n-1)
-    return m, h
-
-class Method():
-    def __init__(self, name, base_dir, metrics):
-        self.name = name
-        self.base_dir = base_dir
-        self.metrics = {} 
-        
-        for i in range(len(metrics)):
-            metric = metrics[i]
-            value = []
-            self.metrics[metric] = value 
-            
-    def append(self, matric, value):
-        self.metrics[matric].append(value)
-
-    def get_mean_ci(self, metric):
-        return mean_conf_int(np.array(self.metrics[metric]))
-
-def si_sdr(s, s_hat):
-    alpha = np.dot(s_hat, s)/np.linalg.norm(s)**2   
-    sdr = 10*np.log10(np.linalg.norm(alpha*s)**2/np.linalg.norm(
-        alpha*s - s_hat)**2)
-    return sdr
-
 def sdr_batch(s, s_hat):
     """
     Compute regular SDR (not scale-invariant) for batched signals using PyTorch.
@@ -65,74 +35,6 @@ def sdr_batch(s, s_hat):
     sdr = 10 * torch.log10((signal_power + eps) / (noise_power + eps))
     return sdr
 
-def si_sdr_batch(s, s_hat):
-    """
-    Compute SI-SDR for batched signals using PyTorch.
-    
-    Args:
-        s: torch.Tensor of shape (B, T) — ground truth signals
-        s_hat: torch.Tensor of shape (B, T) — estimated signals
-    
-    Returns:
-        si_sdr_values: torch.Tensor of shape (B,) — SI-SDR per signal in the batch
-    """
-    eps = 1e-8
-    s = s.float()
-    s_hat = s_hat.float()
-
-    dot = torch.sum(s * s_hat, dim=1)                    # (B,)
-    s_energy = torch.sum(s ** 2, dim=1)                  # (B,)
-    alpha = dot / (s_energy + eps)                       # (B,)
-    
-    target = alpha.unsqueeze(1) * s                      # (B, T)
-    noise = target - s_hat                               # (B, T)
-    
-    target_energy = torch.sum(target ** 2, dim=1)        # (B,)
-    noise_energy = torch.sum(noise ** 2, dim=1)          # (B,)
-    
-    si_sdr = 10 * torch.log10((target_energy + eps) / (noise_energy + eps))
-    return si_sdr
-
-
-import torch
-
-def stft_sdr_per_band(s, s_hat, eps=1e-8):
-    """
-    Computes STFT SDR per frequency band.
-
-    Args:
-        s:     torch complex tensor [B, C, T, F] or [C, T, F]
-        s_hat: torch complex tensor [B, C, T, F] or [C, T, F]
-        eps:   numerical stability term
-
-    Returns:
-        sdr_per_band: torch tensor [B, F] — SDR per frequency bin
-    """
-    # Handle batch dimension
-    if s.dim() == 3:
-        s = s.unsqueeze(0)     # [1, C, T, F]
-        s_hat = s_hat.unsqueeze(0)
-        had_no_batch = True
-    else:
-        had_no_batch = False
-
-    # 1. Calculate the squared magnitude (power) for signal and error
-    # We keep the shape [B, C, T, F]
-    signal_power_map = torch.abs(s) ** 2
-    error_power_map = torch.abs(s_hat - s) ** 2
-
-    # 2. Sum over Channels (dim 1) and Time (dim 23)
-    # This leaves us with [B, F]
-    signal_band_power = torch.sum(signal_power_map, dim=(1, 3))
-    noise_band_power = torch.sum(error_power_map, dim=(1, 3)) + eps
-
-    # 3. Calculate SDR per band
-    sdr_per_band = 10 * torch.log10(signal_band_power / noise_band_power)
-
-    if had_no_batch:
-        sdr_per_band = sdr_per_band.squeeze(0)
-
-    return sdr_per_band
 
 def stft_sdr(s, s_hat, eps=1e-8,full_audio_sdr=False):
     """
@@ -178,59 +80,6 @@ def stft_sdr(s, s_hat, eps=1e-8,full_audio_sdr=False):
         return sdr_per_channel,sdr_total
     else:
         return sdr_per_channel
-
-def stft_si_sdr(s, s_hat, eps=1e-8,full_audio_sdr=False):
-    """
-    Computes STFT SI-SDR for complex-valued inputs.
-    
-    Args:
-        s:     torch complex tensor [B, C, T, F] — reference
-        s_hat: torch complex tensor [B, C, T, F] — estimated
-        eps:   numerical stability term
-
-    Returns:
-        si_sdr: torch tensor [B, C] — SI-SDR per channel per batch
-    """
-    if s.dim() == 3:
-        no_batch_dim = True
-        s = torch.unsqueeze(s,dim = 0)
-    else:
-        no_batch_dim = False
-
-    B, C, T, F = s.shape
-    s_flat = s.contiguous().view(B, C, -1)             # [B, C, T*F]
-    s_hat_flat = s_hat.contiguous().view(B, C, -1)     # [B, C, T*F]
-
-    dot = torch.sum(s_hat_flat.conj() * s_flat, dim=-1)          # [B, C]
-    denom = torch.sum(s_flat.conj() * s_flat, dim=-1) + eps      # [B, C]
-    alpha = dot / denom                                          # [B, C]
-
-    projection = alpha.unsqueeze(-1) * s_flat                    # [B, C, T*F]
-    error = projection - s_hat_flat
-
-    signal_power_per_channel = torch.sum(torch.abs(projection) ** 2, dim=-1) # [B, C]
-    noise_power_per_channel = torch.sum(torch.abs(error) ** 2, dim=-1) + eps
-
-    signal_power = torch.sum(signal_power_per_channel,dim=-1)   # [B]
-    noise_power = torch.sum(noise_power_per_channel,dim=-1)     # [B]
-    si_sdr_total = 10 * torch.log10(signal_power / noise_power)    # [B]
-
-    si_sdr_per_channel = 10 * torch.log10(signal_power_per_channel / noise_power_per_channel)        # [B, C]
-
-    if no_batch_dim:
-        si_sdr_total = torch.squeeze(si_sdr_total, dim=0)
-        si_sdr_per_channel = torch.squeeze(si_sdr_per_channel, dim=0)
-
-    if full_audio_sdr:
-        return si_sdr_per_channel,si_sdr_total
-    else:
-        return si_sdr_per_channel
-
-def snr_dB(s,n):
-    s_power = 1/len(s)*np.sum(s**2)
-    n_power = 1/len(n)*np.sum(n**2)
-    snr_dB = 10*np.log10(s_power/n_power)
-    return snr_dB
 
 def pad_spec(Y, mode="zero_pad"):
     T = Y.size(3)

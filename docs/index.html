@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenAU &mdash; A/B Audio Comparison</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header>
+  <h1>GenAU &mdash; A/B Audio Comparison</h1>
+  <p class="lead">Press <strong>Play</strong> &mdash; the clip loops continuously. Switch the
+  method and it cross-fades <em>instantly at the same instant</em>, so you A/B-compare the
+  exact same moment rendered by each method. Only one scene plays at a time. Best with
+  <strong>headphones</strong>.</p>
+</header>
+<main>
+
+<section class="scene">
+<h2 class="scene-title"><span class="num">1</span><strong>1 Speaker</strong><span class='sep'>&middot;</span>T60 = 0.27 s<span class='sep'>&middot;</span>DRR = 6 dB</h2>
+<div class="player" data-clips="[{&quot;label&quot;: &quot;FOA&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.27_DRR-6/AO-1.flac&quot;}, {&quot;label&quot;: &quot;GT HOA3&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.27_DRR-6/AO-3_hoa.flac&quot;}, {&quot;label&quot;: &quot;PWD CS&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.27_DRR-6/classical.flac&quot;}, {&quot;label&quot;: &quot;GRU-Bi&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.27_DRR-6/gru.flac&quot;}, {&quot;label&quot;: &quot;Conv-TasNet&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.27_DRR-6/convtasnet.flac&quot;}, {&quot;label&quot;: &quot;Diffusion&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.27_DRR-6/DIFF-GENAU-N25.flac&quot;}, {&quot;label&quot;: &quot;Flow Matching&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.27_DRR-6/FM-GENAU-N3.flac&quot;}]">
+<div class="transport"><button class="play" aria-label="Play">&#9654;</button><div class="progress"><div class="bar"></div></div><span class="time">0:00 / 0:00</span><span class="status"></span></div>
+<div class="switch">
+<div class="group"><span class="glabel">Reference</span><div class="opts">
+<button class="opt anchor" data-i="0">FOA</button>
+<button class="opt hoa" data-i="1">GT HOA3</button>
+</div></div>
+<div class="group"><span class="glabel">Upscalers</span><div class="opts">
+<button class="opt method" data-i="2">PWD CS</button>
+<button class="opt method" data-i="3">GRU-Bi</button>
+<button class="opt method" data-i="4">Conv-TasNet</button>
+<button class="opt genau" data-i="5">Diffusion</button>
+<button class="opt genau" data-i="6">Flow Matching</button>
+</div></div>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2 class="scene-title"><span class="num">2</span><strong>1 Speaker</strong><span class='sep'>&middot;</span>T60 = 0.45 s<span class='sep'>&middot;</span>DRR = 6 dB</h2>
+<div class="player" data-clips="[{&quot;label&quot;: &quot;FOA&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.45_DRR-6/AO-1.flac&quot;}, {&quot;label&quot;: &quot;GT HOA3&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.45_DRR-6/AO-3_hoa.flac&quot;}, {&quot;label&quot;: &quot;PWD CS&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.45_DRR-6/classical.flac&quot;}, {&quot;label&quot;: &quot;GRU-Bi&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.45_DRR-6/gru.flac&quot;}, {&quot;label&quot;: &quot;Conv-TasNet&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.45_DRR-6/convtasnet.flac&quot;}, {&quot;label&quot;: &quot;Diffusion&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.45_DRR-6/DIFF-GENAU-N25.flac&quot;}, {&quot;label&quot;: &quot;Flow Matching&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.45_DRR-6/FM-GENAU-N3.flac&quot;}]">
+<div class="transport"><button class="play" aria-label="Play">&#9654;</button><div class="progress"><div class="bar"></div></div><span class="time">0:00 / 0:00</span><span class="status"></span></div>
+<div class="switch">
+<div class="group"><span class="glabel">Reference</span><div class="opts">
+<button class="opt anchor" data-i="0">FOA</button>
+<button class="opt hoa" data-i="1">GT HOA3</button>
+</div></div>
+<div class="group"><span class="glabel">Upscalers</span><div class="opts">
+<button class="opt method" data-i="2">PWD CS</button>
+<button class="opt method" data-i="3">GRU-Bi</button>
+<button class="opt method" data-i="4">Conv-TasNet</button>
+<button class="opt genau" data-i="5">Diffusion</button>
+<button class="opt genau" data-i="6">Flow Matching</button>
+</div></div>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2 class="scene-title"><span class="num">3</span><strong>1 Speaker</strong><span class='sep'>&middot;</span>T60 = 0.5 s<span class='sep'>&middot;</span>DRR = -2.5 dB</h2>
+<div class="player" data-clips="[{&quot;label&quot;: &quot;FOA&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-neg2.5/AO-1.flac&quot;}, {&quot;label&quot;: &quot;GT HOA3&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-neg2.5/AO-3_hoa.flac&quot;}, {&quot;label&quot;: &quot;PWD CS&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-neg2.5/classical.flac&quot;}, {&quot;label&quot;: &quot;GRU-Bi&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-neg2.5/gru.flac&quot;}, {&quot;label&quot;: &quot;Conv-TasNet&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-neg2.5/convtasnet.flac&quot;}, {&quot;label&quot;: &quot;Diffusion&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-neg2.5/DIFF-GENAU-N25.flac&quot;}, {&quot;label&quot;: &quot;Flow Matching&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-neg2.5/FM-GENAU-N3.flac&quot;}]">
+<div class="transport"><button class="play" aria-label="Play">&#9654;</button><div class="progress"><div class="bar"></div></div><span class="time">0:00 / 0:00</span><span class="status"></span></div>
+<div class="switch">
+<div class="group"><span class="glabel">Reference</span><div class="opts">
+<button class="opt anchor" data-i="0">FOA</button>
+<button class="opt hoa" data-i="1">GT HOA3</button>
+</div></div>
+<div class="group"><span class="glabel">Upscalers</span><div class="opts">
+<button class="opt method" data-i="2">PWD CS</button>
+<button class="opt method" data-i="3">GRU-Bi</button>
+<button class="opt method" data-i="4">Conv-TasNet</button>
+<button class="opt genau" data-i="5">Diffusion</button>
+<button class="opt genau" data-i="6">Flow Matching</button>
+</div></div>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2 class="scene-title"><span class="num">4</span><strong>1 Speaker</strong><span class='sep'>&middot;</span>T60 = 0.5 s<span class='sep'>&middot;</span>DRR = 0 dB</h2>
+<div class="player" data-clips="[{&quot;label&quot;: &quot;FOA&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-0/AO-1.flac&quot;}, {&quot;label&quot;: &quot;GT HOA3&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-0/AO-3_hoa.flac&quot;}, {&quot;label&quot;: &quot;PWD CS&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-0/classical.flac&quot;}, {&quot;label&quot;: &quot;GRU-Bi&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-0/gru.flac&quot;}, {&quot;label&quot;: &quot;Conv-TasNet&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-0/convtasnet.flac&quot;}, {&quot;label&quot;: &quot;Diffusion&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-0/DIFF-GENAU-N25.flac&quot;}, {&quot;label&quot;: &quot;Flow Matching&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-0/FM-GENAU-N3.flac&quot;}]">
+<div class="transport"><button class="play" aria-label="Play">&#9654;</button><div class="progress"><div class="bar"></div></div><span class="time">0:00 / 0:00</span><span class="status"></span></div>
+<div class="switch">
+<div class="group"><span class="glabel">Reference</span><div class="opts">
+<button class="opt anchor" data-i="0">FOA</button>
+<button class="opt hoa" data-i="1">GT HOA3</button>
+</div></div>
+<div class="group"><span class="glabel">Upscalers</span><div class="opts">
+<button class="opt method" data-i="2">PWD CS</button>
+<button class="opt method" data-i="3">GRU-Bi</button>
+<button class="opt method" data-i="4">Conv-TasNet</button>
+<button class="opt genau" data-i="5">Diffusion</button>
+<button class="opt genau" data-i="6">Flow Matching</button>
+</div></div>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2 class="scene-title"><span class="num">5</span><strong>1 Speaker</strong><span class='sep'>&middot;</span>T60 = 0.5 s<span class='sep'>&middot;</span>DRR = 3.5 dB</h2>
+<div class="player" data-clips="[{&quot;label&quot;: &quot;FOA&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-3.5/AO-1.flac&quot;}, {&quot;label&quot;: &quot;GT HOA3&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-3.5/AO-3_hoa.flac&quot;}, {&quot;label&quot;: &quot;PWD CS&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-3.5/classical.flac&quot;}, {&quot;label&quot;: &quot;GRU-Bi&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-3.5/gru.flac&quot;}, {&quot;label&quot;: &quot;Conv-TasNet&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-3.5/convtasnet.flac&quot;}, {&quot;label&quot;: &quot;Diffusion&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-3.5/DIFF-GENAU-N25.flac&quot;}, {&quot;label&quot;: &quot;Flow Matching&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-3.5/FM-GENAU-N3.flac&quot;}]">
+<div class="transport"><button class="play" aria-label="Play">&#9654;</button><div class="progress"><div class="bar"></div></div><span class="time">0:00 / 0:00</span><span class="status"></span></div>
+<div class="switch">
+<div class="group"><span class="glabel">Reference</span><div class="opts">
+<button class="opt anchor" data-i="0">FOA</button>
+<button class="opt hoa" data-i="1">GT HOA3</button>
+</div></div>
+<div class="group"><span class="glabel">Upscalers</span><div class="opts">
+<button class="opt method" data-i="2">PWD CS</button>
+<button class="opt method" data-i="3">GRU-Bi</button>
+<button class="opt method" data-i="4">Conv-TasNet</button>
+<button class="opt genau" data-i="5">Diffusion</button>
+<button class="opt genau" data-i="6">Flow Matching</button>
+</div></div>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2 class="scene-title"><span class="num">6</span><strong>1 Speaker</strong><span class='sep'>&middot;</span>T60 = 0.5 s<span class='sep'>&middot;</span>DRR = 9.5 dB</h2>
+<div class="player" data-clips="[{&quot;label&quot;: &quot;FOA&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-9.5/AO-1.flac&quot;}, {&quot;label&quot;: &quot;GT HOA3&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-9.5/AO-3_hoa.flac&quot;}, {&quot;label&quot;: &quot;PWD CS&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-9.5/classical.flac&quot;}, {&quot;label&quot;: &quot;GRU-Bi&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-9.5/gru.flac&quot;}, {&quot;label&quot;: &quot;Conv-TasNet&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-9.5/convtasnet.flac&quot;}, {&quot;label&quot;: &quot;Diffusion&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-9.5/DIFF-GENAU-N25.flac&quot;}, {&quot;label&quot;: &quot;Flow Matching&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.5_DRR-9.5/FM-GENAU-N3.flac&quot;}]">
+<div class="transport"><button class="play" aria-label="Play">&#9654;</button><div class="progress"><div class="bar"></div></div><span class="time">0:00 / 0:00</span><span class="status"></span></div>
+<div class="switch">
+<div class="group"><span class="glabel">Reference</span><div class="opts">
+<button class="opt anchor" data-i="0">FOA</button>
+<button class="opt hoa" data-i="1">GT HOA3</button>
+</div></div>
+<div class="group"><span class="glabel">Upscalers</span><div class="opts">
+<button class="opt method" data-i="2">PWD CS</button>
+<button class="opt method" data-i="3">GRU-Bi</button>
+<button class="opt method" data-i="4">Conv-TasNet</button>
+<button class="opt genau" data-i="5">Diffusion</button>
+<button class="opt genau" data-i="6">Flow Matching</button>
+</div></div>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2 class="scene-title"><span class="num">7</span><strong>1 Speaker</strong><span class='sep'>&middot;</span>T60 = 0.75 s<span class='sep'>&middot;</span>DRR = 6 dB</h2>
+<div class="player" data-clips="[{&quot;label&quot;: &quot;FOA&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.75_DRR-6/AO-1.flac&quot;}, {&quot;label&quot;: &quot;GT HOA3&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.75_DRR-6/AO-3_hoa.flac&quot;}, {&quot;label&quot;: &quot;PWD CS&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.75_DRR-6/classical.flac&quot;}, {&quot;label&quot;: &quot;GRU-Bi&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.75_DRR-6/gru.flac&quot;}, {&quot;label&quot;: &quot;Conv-TasNet&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.75_DRR-6/convtasnet.flac&quot;}, {&quot;label&quot;: &quot;Diffusion&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.75_DRR-6/DIFF-GENAU-N25.flac&quot;}, {&quot;label&quot;: &quot;Flow Matching&quot;, &quot;src&quot;: &quot;audio/scene00_1spk_T60-0.75_DRR-6/FM-GENAU-N3.flac&quot;}]">
+<div class="transport"><button class="play" aria-label="Play">&#9654;</button><div class="progress"><div class="bar"></div></div><span class="time">0:00 / 0:00</span><span class="status"></span></div>
+<div class="switch">
+<div class="group"><span class="glabel">Reference</span><div class="opts">
+<button class="opt anchor" data-i="0">FOA</button>
+<button class="opt hoa" data-i="1">GT HOA3</button>
+</div></div>
+<div class="group"><span class="glabel">Upscalers</span><div class="opts">
+<button class="opt method" data-i="2">PWD CS</button>
+<button class="opt method" data-i="3">GRU-Bi</button>
+<button class="opt method" data-i="4">Conv-TasNet</button>
+<button class="opt genau" data-i="5">Diffusion</button>
+<button class="opt genau" data-i="6">Flow Matching</button>
+</div></div>
+</div>
+</div>
+</section>
+<section class="scene">
+<h2 class="scene-title"><span class="num">8</span><strong>3 Speakers</strong><span class='sep'>&middot;</span>T60 = 0.45 s<span class='sep'>&middot;</span>DRR = 6 dB</h2>
+<div class="player" data-clips="[{&quot;label&quot;: &quot;FOA&quot;, &quot;src&quot;: &quot;audio/scene02_3spk_T60-0.45_DRR-6/AO-1.flac&quot;}, {&quot;label&quot;: &quot;GT HOA3&quot;, &quot;src&quot;: &quot;audio/scene02_3spk_T60-0.45_DRR-6/AO-3_hoa.flac&quot;}, {&quot;label&quot;: &quot;PWD CS&quot;, &quot;src&quot;: &quot;audio/scene02_3spk_T60-0.45_DRR-6/classical.flac&quot;}, {&quot;label&quot;: &quot;GRU-Bi&quot;, &quot;src&quot;: &quot;audio/scene02_3spk_T60-0.45_DRR-6/gru.flac&quot;}, {&quot;label&quot;: &quot;Conv-TasNet&quot;, &quot;src&quot;: &quot;audio/scene02_3spk_T60-0.45_DRR-6/convtasnet.flac&quot;}, {&quot;label&quot;: &quot;Diffusion&quot;, &quot;src&quot;: &quot;audio/scene02_3spk_T60-0.45_DRR-6/DIFF-GENAU-N25.flac&quot;}, {&quot;label&quot;: &quot;Flow Matching&quot;, &quot;src&quot;: &quot;audio/scene02_3spk_T60-0.45_DRR-6/FM-GENAU-N3.flac&quot;}]">
+<div class="transport"><button class="play" aria-label="Play">&#9654;</button><div class="progress"><div class="bar"></div></div><span class="time">0:00 / 0:00</span><span class="status"></span></div>
+<div class="switch">
+<div class="group"><span class="glabel">Reference</span><div class="opts">
+<button class="opt anchor" data-i="0">FOA</button>
+<button class="opt hoa" data-i="1">GT HOA3</button>
+</div></div>
+<div class="group"><span class="glabel">Upscalers</span><div class="opts">
+<button class="opt method" data-i="2">PWD CS</button>
+<button class="opt method" data-i="3">GRU-Bi</button>
+<button class="opt method" data-i="4">Conv-TasNet</button>
+<button class="opt genau" data-i="5">Diffusion</button>
+<button class="opt genau" data-i="6">Flow Matching</button>
+</div></div>
+</div>
+</div>
+</section>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

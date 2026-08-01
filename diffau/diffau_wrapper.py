@@ -121,10 +121,7 @@ class DiffAU:
         x_HOA = x[self.input_channels:]
         x_HOA_hat = x_hat[self.input_channels:]
         metrics = dict()
-        metrics['stft_si_sdr'] = stft_si_sdr(self.stft(x_HOA), self.stft(x_HOA_hat))
         metrics['stft_sdr'],metrics['audio_stft_sdr'] = stft_sdr(self.stft(x_HOA), self.stft(x_HOA_hat),full_audio_sdr=True)
         metrics['energy_ber_bin'] = {"GT" : self.stft(x_HOA).pow(2).sum(-1).log10()*10, "EST" : self.stft(x_HOA_hat).pow(2).sum(-1).log10()*10}
-        metrics['si_sdr'] = si_sdr_batch(x_HOA, x_HOA_hat)
         metrics['sdr'] = sdr_batch(x_HOA, x_HOA_hat)
-        metrics['per_band_stft_sdr'] = stft_sdr_per_band(self.stft(x_HOA), self.stft(x_HOA_hat))
         return x_hat,metrics

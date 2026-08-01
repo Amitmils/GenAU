@@ -9,12 +9,9 @@ from glob import glob
 from torchaudio import load
 import numpy as np
 import torch.nn.functional as F
-from argparse import ArgumentParser
 import pandas as pd
-from functools import lru_cache
-from scipy.io import loadmat
 import grids
-from diffau.util.other import create_sh_matrix, quick_convolve, rotate_sh
+from diffau.util.other import rotate_sh
 
 
 def get_window(window_type, window_length):
